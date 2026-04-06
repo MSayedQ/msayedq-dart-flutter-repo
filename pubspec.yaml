@@ -1,0 +1,57 @@
+name: msayedq_monorepo
+publish_to: none
+description: Flutter and Dart monorepo (apps, servers, shared packages).
+
+environment:
+  sdk: ^3.10.0
+
+workspace:
+  - packages/core
+  - packages/shared
+  - packages/ui_kit
+  - apps/todo_flutter_app
+  - apps/shelf_server_app
+  - apps/jaspr_web_app
+  - servers/serverpod_backend/serverpod_backend_server
+  - servers/serverpod_backend/serverpod_backend_client
+  - servers/serverpod_backend/serverpod_backend_flutter
+
+dev_dependencies:
+  melos: ^7.0.0
+  lints: ^5.1.1
+
+melos:
+  command:
+    bootstrap:
+      runPubGetInParallel: true
+  scripts:
+    analyze:
+      run: dart analyze .
+      description: Run static analysis across all packages.
+    format:
+      run: dart format .
+      description: Format all Dart files.
+    format_check:
+      run: dart format --output=none --set-exit-if-changed .
+      description: Verify formatting without writing files.
+    test:
+      run: melos exec --concurrency=1 --fail-fast --no-flutter --dir-exists=test --ignore="serverpod_backend_server" -- "dart test"
+      description: Run Dart tests (excludes Serverpod integration tests; run those with Postgres via docker compose).
+    test:flutter:
+      run: melos exec --concurrency=1 --fail-fast --flutter --dir-exists=test -- "flutter test"
+      description: Run Flutter tests in packages that define a test/ directory.
+    clean:
+      run: melos exec -- "dart pub cache repair"
+      description: Repair pub cache (use sparingly).
+    todo:run:
+      run: cd apps/todo_flutter_app && flutter run
+      description: Run the Flutter todo app (pick device).
+    shelf:run:
+      run: cd apps/shelf_server_app && dart run bin/server.dart
+      description: Run the Shelf REST server.
+    jaspr:run:
+      run: cd apps/jaspr_web_app && dart pub global run jaspr_cli:jaspr serve
+      description: Run the Jaspr web app (requires jaspr_cli).
+    serverpod:run:
+      run: cd servers/serverpod_backend/serverpod_backend_server && dart run bin/main.dart --apply-migrations
+      description: Run Serverpod with migrations (Postgres must be up).

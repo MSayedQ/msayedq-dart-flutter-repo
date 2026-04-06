@@ -1,0 +1,16 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+
+# Build outputs
+build/
+**/build/
+
+# IDE
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# OS
+.DS_Store

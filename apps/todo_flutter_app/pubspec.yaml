@@ -1,0 +1,37 @@
+name: todo_flutter_app
+description: Local-first todo app demonstrating clean architecture.
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  equatable: ^2.0.7
+  flutter_bloc: ^9.1.1
+  drift: ^2.29.0
+  drift_flutter: ^0.2.7
+  sqlite3_flutter_libs: ^0.5.40
+  uuid: ^4.5.1
+  core:
+    path: ../../packages/core
+  shared:
+    path: ../../packages/shared
+  ui_kit:
+    path: ../../packages/ui_kit
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  build_runner: ^2.5.4
+  drift_dev: ^2.29.0
+
+flutter:
+  uses-material-design: true

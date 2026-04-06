@@ -1,0 +1,5 @@
+class: Todo
+table: todos
+fields:
+  title: String
+  completed: bool, default=false
